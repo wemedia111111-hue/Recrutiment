@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - HR Website</title>
+    <link rel="stylesheet" href="admin-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="login-container" class="login-container">
+        <div class="login-form">
+            <h2>Admin Login</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn-primary">Login</button>
+            </form>
+            <div id="login-message"></div>
+        </div>
+    </div>
+
+    <div id="admin-container" class="admin-container hidden">
+        <header class="admin-header">
+            <h1>Admin Panel</h1>
+            <div class="header-actions">
+                <button id="logout-btn" class="btn-secondary">Logout</button>
+                <a href="index.html" class="btn-secondary">View Site</a>
+            </div>
+        </header>
+
+        <div class="admin-content">
+            <div class="sidebar">
+                <nav>
+                    <button class="nav-btn active" data-section="posters">Job Posts</button>
+                    <button class="nav-btn" data-section="settings">Settings</button>
+                </nav>
+            </div>
+
+            <div class="main-content">
+                <!-- Job Posts Section -->
+                <section id="posters-section" class="content-section">
+                    <div class="section-header">
+                        <h2>Job Posts Management</h2>
+                        <button id="add-poster-btn" class="btn-primary">Add New Job</button>
+                    </div>
+
+                    <div id="posters-list" class="posters-list">
+                        <!-- Posters will be loaded here -->
+                    </div>
+                </section>
+
+                <!-- Settings Section -->
+                <section id="settings-section" class="content-section hidden">
+                    <h2>Website Settings</h2>
+                    <form id="settings-form">
+                        <div class="form-group">
+                            <label for="language-select">Default Language</label>
+                            <select id="language-select" name="language">
+                                <option value="en">English</option>
+                                <option value="kh">Khmer</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="theme-select">Theme</label>
+                            <select id="theme-select" name="theme">
+                                <option value="golden">Golden</option>
+                                <option value="blue">Blue</option>
+                                <option value="green">Green</option>
+                                <option value="purple">Purple</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="title-font">Title Font</label>
+                            <select id="title-font" name="titleFont">
+                                <option value="Inter">Inter</option>
+                                <option value="Segoe UI">Segoe UI</option>
+                                <option value="Arial">Arial</option>
+                                <option value="Times New Roman">Times New Roman</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="description-font">Description Font</label>
+                            <select id="description-font" name="descriptionFont">
+                                <option value="Inter">Inter</option>
+                                <option value="Segoe UI">Segoe UI</option>
+                                <option value="Arial">Arial</option>
+                                <option value="Times New Roman">Times New Roman</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="header-text">Header Text (English)</label>
+                            <input type="text" id="header-text" name="headerText" placeholder="Job Opportunities">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="header-text-kh">Header Text (Khmer)</label>
+                            <input type="text" id="header-text-kh" name="headerTextKh" placeholder="ឱកាសការងារ">
+                        </div>
+
+                        <button type="submit" class="btn-primary">Save Settings</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Poster Modal -->
+    <div id="poster-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Add New Job</h3>
+                <button id="close-modal" class="close-btn">&times;</button>
+            </div>
+
+            <form id="poster-form">
+                <div class="form-group">
+                    <label for="poster-title">Job Title</label>
+                    <input type="text" id="poster-title" name="title" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="poster-description">Job Description</label>
+                    <textarea id="poster-description" name="description" rows="4" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="poster-banner">Banner Image</label>
+                    <input type="file" id="poster-banner" name="banner" accept="image/*">
+                    <div id="banner-preview" class="banner-preview"></div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" id="cancel-btn" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Job</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>

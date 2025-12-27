@@ -1,0 +1,112 @@
+/* Theme Variables */
+:root {
+    --primary-color: #4f46e5;
+    --primary-dark: #3730a3;
+    --secondary-color: #6b7280;
+    --accent-color: #f59e0b;
+    --success-color: #10b981;
+    --error-color: #ef4444;
+    --warning-color: #f59e0b;
+
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8f9fa;
+    --bg-tertiary: #f3f4f6;
+
+    --text-primary: #1f2937;
+    --text-secondary: #6b7280;
+    --text-muted: #9ca3af;
+
+    --border-color: #e5e7eb;
+    --shadow: 0 4px 6px rgba(0,0,0,0.05);
+    --shadow-lg: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* Golden Theme */
+.theme-golden {
+    --primary-color: #d4af37;
+    --primary-dark: #b8860b;
+    --accent-color: #ffd700;
+}
+
+.theme-golden header {
+    background: linear-gradient(135deg, #d4af37 0%, #b8860b 100%);
+}
+
+/* Blue Theme */
+.theme-blue {
+    --primary-color: #3b82f6;
+    --primary-dark: #1d4ed8;
+    --accent-color: #60a5fa;
+}
+
+.theme-blue header {
+    background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+}
+
+/* Green Theme */
+.theme-green {
+    --primary-color: #10b981;
+    --primary-dark: #059669;
+    --accent-color: #34d399;
+}
+
+.theme-green header {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+/* Purple Theme */
+.theme-purple {
+    --primary-color: #8b5cf6;
+    --primary-dark: #7c3aed;
+    --accent-color: #a78bfa;
+}
+
+.theme-purple header {
+    background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
+}
+
+/* Apply theme colors */
+.btn-primary {
+    background: var(--primary-color);
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.nav-btn.active {
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+}
+
+.nav-btn.active {
+    background-color: rgba(79, 70, 229, 0.1);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* Font Classes */
+.font-inter { font-family: 'Inter', sans-serif; }
+.font-segoe { font-family: 'Segoe UI', sans-serif; }
+.font-arial { font-family: Arial, sans-serif; }
+.font-times { font-family: 'Times New Roman', serif; }
+
+/* Dynamic font application */
+.poster-title, .poster-description {
+    transition: font-family 0.3s ease;
+}
+
+/* Responsive theme adjustments */
+@media (max-width: 768px) {
+    .theme-golden header,
+    .theme-blue header,
+    .theme-green header,
+    .theme-purple header {
+        padding: 20px 0;
+    }
+}
